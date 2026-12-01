@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" role="img" aria-labelledby="title desc">
+  <title id="title">cp and mv</title>
+  <desc id="desc">Two rows. Top row: cp notes.txt notes-copy.txt. Before, one file notes.txt. After, two files, notes.txt and notes-copy.txt, with the same text. Bottom row: mv notes.txt logs/. Before, notes.txt next to the folder logs. After, notes.txt is inside logs and gone from its old place.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .ask { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    .gone { fill: none; stroke: #9aa3af; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .line { stroke: #5b6472; stroke-width: 1.5; fill: none; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 14px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .dim { fill: #9aa3af; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#5b6472"/>
+    </marker>
+  </defs>
+  <text class="label" x="30" y="30">BEFORE</text>
+  <text class="label" x="470" y="30">AFTER</text>
+  <text class="code" x="380" y="60" text-anchor="middle">cp notes.txt notes-copy.txt</text>
+  <rect class="box" x="30" y="80" width="140" height="40" rx="8"/>
+  <text class="code" x="100" y="105" text-anchor="middle">notes.txt</text>
+  <path class="line" d="M260 100 H440" marker-end="url(#arrow)"/>
+  <rect class="box" x="470" y="80" width="120" height="40" rx="8"/>
+  <text class="code" x="530" y="105" text-anchor="middle">notes.txt</text>
+  <rect class="ok" x="600" y="80" width="140" height="40" rx="8"/>
+  <text class="code" x="670" y="105" text-anchor="middle">notes-copy.txt</text>
+  <text class="code" x="380" y="180" text-anchor="middle">mv notes.txt logs/</text>
+  <rect class="box" x="30" y="200" width="120" height="40" rx="8"/>
+  <text class="code" x="90" y="225" text-anchor="middle">notes.txt</text>
+  <rect class="ask" x="160" y="200" width="80" height="40" rx="8"/>
+  <text class="code" x="200" y="225" text-anchor="middle">logs/</text>
+  <path class="line" d="M260 220 H440" marker-end="url(#arrow)"/>
+  <rect class="gone" x="470" y="200" width="120" height="40" rx="8"/>
+  <text class="code dim" x="530" y="225" text-anchor="middle">notes.txt</text>
+  <rect class="ask" x="600" y="185" width="140" height="70" rx="8"/>
+  <text class="code" x="670" y="207" text-anchor="middle">logs/</text>
+  <rect class="ok" x="615" y="215" width="110" height="30" rx="6"/>
+  <text class="code" x="670" y="235" text-anchor="middle">notes.txt</text>
+  <text class="label" x="30" y="285">cp keeps the source and adds a copy. mv takes the file away from its old place.</text>
+</svg>

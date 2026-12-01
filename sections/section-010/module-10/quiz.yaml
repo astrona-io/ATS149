@@ -1,0 +1,170 @@
+# Knowledge check for section 010, module 10. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats149-010-01
+course_id: ATS149
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: The Filesystem Layout
+placement:
+  position: after
+  reading: sections/section-010/module-10/course-100-summary.md
+questions:
+- id: ats149-010-01-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Name the top of the filesystem tree.
+  source_readings:
+  - sections/section-010/module-10/course-010-the-filesystem-tree.md
+  prompt: Where does every path in the Linux filesystem start?
+  options:
+  - id: a
+    text: At the drive letter `C:`
+    explanation: Linux has no drive letters.
+  - id: b
+    text: At the root folder `/`
+    explanation: Correct. Every folder is inside `/` or inside a folder below it.
+  - id: c
+    text: At `/home`
+    explanation: '`/home` is one folder inside `/`.'
+  - id: d
+    text: At the folder `/root`
+    explanation: '`/root` is the home folder of the user `root`, not the top of the tree.'
+  correct_option: b
+  explanation: Linux keeps all files in one tree whose top is the root folder `/`.
+- id: ats149-010-01-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Tell an absolute path from a relative path.
+  source_readings:
+  - sections/section-010/module-10/course-010-the-filesystem-tree.md
+  prompt: Which of these paths is an absolute path?
+  options:
+  - id: a
+    text: '`station/deck-1`'
+    explanation: It does not start with `/`, so the shell reads it from the current folder.
+  - id: b
+    text: '`../bay-7/beacon.txt`'
+    explanation: '`..` makes it relative to the current folder.'
+  - id: c
+    text: '`/var/log/syslog`'
+    explanation: Correct. It starts with `/` and means the same file from anywhere.
+  - id: d
+    text: '`./notes.txt`'
+    explanation: '`.` is the current folder, so the path is relative.'
+  correct_option: c
+  explanation: An absolute path starts with `/`; a relative path starts from the current working directory.
+- id: ats149-010-01-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Follow a relative path with ..
+  source_readings:
+  - sections/section-010/module-10/course-010-the-filesystem-tree.md
+  prompt: '`pwd` prints `/home/student/station/deck-1`. You run `cd ../deck-2`. What does `pwd` print now?'
+  options:
+  - id: a
+    text: '`/home/student/station/deck-2`'
+    explanation: Correct. `..` goes up to `station`, then into `deck-2`.
+  - id: b
+    text: '`/home/student/station/deck-1/deck-2`'
+    explanation: That would be `cd deck-2`, without `..`.
+  - id: c
+    text: '`/home/student/deck-2`'
+    explanation: One `..` goes up only one level, to `station`.
+  - id: d
+    text: '`/deck-2`'
+    explanation: That would be the absolute path `/deck-2`.
+  correct_option: a
+  explanation: '`..` is the parent folder of the current folder.'
+- id: ats149-010-01-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Use cd to return home.
+  source_readings:
+  - sections/section-010/module-10/course-010-the-filesystem-tree.md
+  prompt: You are deep in `/usr/share/doc`. Which command takes you to your home folder?
+  options:
+  - id: a
+    text: '`cd /`'
+    explanation: That goes to the root folder.
+  - id: b
+    text: '`cd ..`'
+    explanation: That goes up one level, to `/usr/share`.
+  - id: c
+    text: '`cd`'
+    explanation: Correct. `cd` with no argument goes to your home folder, like `cd ~`.
+  - id: d
+    text: '`pwd ~`'
+    explanation: '`pwd` only prints the current folder.'
+  correct_option: c
+  explanation: '`cd` alone and `cd ~` both go to the home folder.'
+- id: ats149-010-01-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Find system-wide configuration files.
+  source_readings:
+  - sections/section-010/module-10/course-020-the-standard-folders.md
+  prompt: You need to change a setting of the SSH server on an Ubuntu machine. In which folder do you look first?
+  options:
+  - id: a
+    text: '`/etc`'
+    explanation: Correct. System-wide configuration files live in `/etc`, here `/etc/ssh`.
+  - id: b
+    text: '`/var/log`'
+    explanation: That folder holds log files.
+  - id: c
+    text: '`/usr/bin`'
+    explanation: That folder holds programs.
+  - id: d
+    text: '`/tmp`'
+    explanation: That folder holds temporary files.
+  correct_option: a
+  explanation: Settings of the system and its services are text files under `/etc`.
+- id: ats149-010-01-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Know what /tmp is for.
+  source_readings:
+  - sections/section-010/module-10/course-020-the-standard-folders.md
+  prompt: Why should you not keep your work in `/tmp`?
+  options:
+  - id: a
+    text: Only `root` can write there.
+    explanation: Every user may write to `/tmp`.
+  - id: b
+    text: The system clears it at boot.
+    explanation: Correct. `/tmp` is for temporary files only.
+  - id: c
+    text: Files there cannot be read with `cat`.
+    explanation: Files in `/tmp` are ordinary files.
+  - id: d
+    text: It holds the kernel.
+    explanation: The kernel is in `/boot`.
+  correct_option: b
+  explanation: '`/tmp` holds temporary files and is cleared at boot; your work belongs in your home folder.'
+- id: ats149-010-01-q07
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read a symbolic link in ls -l output.
+  source_readings:
+  - sections/section-010/module-10/course-020-the-standard-folders.md
+  prompt: '`ls -ld /bin` prints `lrwxrwxrwx 1 root root 7 Apr 22  2024 /bin -> usr/bin`. What does it show?'
+  options:
+  - id: a
+    text: '`/bin` is a symbolic link to `/usr/bin`, so both are the same folder.'
+    explanation: Correct. The `l` and the arrow mark the link.
+  - id: b
+    text: '`/bin` is empty.'
+    explanation: The line describes `/bin` itself, not its contents.
+  - id: c
+    text: '`/bin` is a copy of `/usr/bin` that is 7 days old.'
+    explanation: A link is not a copy, and 7 is its size in bytes.
+  - id: d
+    text: Only the user `usr` may use `/bin`.
+    explanation: '`usr/bin` is the target of the link, not a user.'
+  correct_option: a
+  explanation: On Ubuntu 24.04, `/bin`, `/sbin` and `/lib` are symbolic links into `/usr`.

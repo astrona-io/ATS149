@@ -1,0 +1,170 @@
+# Knowledge check for section 010, module 30. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats149-010-03
+course_id: ATS149
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: Edit Files With nano And vim
+placement:
+  position: after
+  reading: sections/section-010/module-30/course-100-summary.md
+questions:
+- id: ats149-010-03-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Save a file in nano.
+  source_readings:
+  - sections/section-010/module-30/course-010-edit-with-nano.md
+  prompt: You changed a file in `nano`. Which key saves it?
+  options:
+  - id: a
+    text: Ctrl+S
+    explanation: The course uses the shortcut shown at the bottom of the `nano` screen.
+  - id: b
+    text: Ctrl+O
+    explanation: Correct. `^O Write Out` saves; Enter confirms the file name.
+  - id: c
+    text: Esc, then `:w`
+    explanation: That is how `vim` saves.
+  - id: d
+    text: Ctrl+C
+    explanation: That shows the cursor position or cancels a prompt.
+  correct_option: b
+  explanation: In `nano`, Ctrl+O writes the file and Ctrl+X leaves.
+- id: ats149-010-03-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read the nano shortcut list.
+  source_readings:
+  - sections/section-010/module-30/course-010-edit-with-nano.md
+  prompt: What does `^X Exit` at the bottom of the `nano` screen mean?
+  options:
+  - id: a
+    text: Press Shift and X to exit.
+    explanation: '`^` stands for the Ctrl key.'
+  - id: b
+    text: Press Ctrl and X to exit.
+    explanation: Correct. `^` means Ctrl, and `M-` means Alt.
+  - id: c
+    text: Type `^X` as text to exit.
+    explanation: The characters are a shortcut, not text to type.
+  - id: d
+    text: Press Alt and X to exit.
+    explanation: Alt is written as `M-`.
+  correct_option: b
+  explanation: '`nano` writes Ctrl as `^` and Alt as `M-`.'
+- id: ats149-010-03-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Name the mode vim starts in.
+  source_readings:
+  - sections/section-010/module-30/course-020-edit-with-vim.md
+  prompt: You open a file with `vim` and start typing a sentence. Why do strange things happen?
+  options:
+  - id: a
+    text: '`vim` starts in normal mode, where keys are commands.'
+    explanation: Correct. Press `i` to switch to insert mode before you type text.
+  - id: b
+    text: '`vim` starts in insert mode and the file is read-only.'
+    explanation: '`vim` starts in normal mode.'
+  - id: c
+    text: '`vim` needs `sudo` for every file.'
+    explanation: Only files you may not write need `sudo`.
+  - id: d
+    text: The keyboard layout is wrong.
+    explanation: The keys run commands because of the mode.
+  correct_option: a
+  explanation: '`vim` is modal and starts in normal mode; `i` switches to insert mode.'
+- id: ats149-010-03-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Leave insert mode in vim.
+  source_readings:
+  - sections/section-010/module-30/course-020-edit-with-vim.md
+  prompt: The bottom line of `vim` shows `-- INSERT --`. Which key brings you back to normal mode?
+  options:
+  - id: a
+    text: '`i`'
+    explanation: '`i` enters insert mode; in insert mode it types the letter i.'
+  - id: b
+    text: Enter
+    explanation: Enter starts a new line in insert mode.
+  - id: c
+    text: Esc
+    explanation: Correct. Esc always brings you back to normal mode.
+  - id: d
+    text: '`:`'
+    explanation: In insert mode it types a colon.
+  correct_option: c
+  explanation: Esc leaves insert mode; when you are lost in `vim`, press Esc.
+- id: ats149-010-03-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Quit vim without saving.
+  source_readings:
+  - sections/section-010/module-30/course-020-edit-with-vim.md
+  prompt: '`:q` prints `E37: No write since last change`. You want to leave and throw the changes away. What do you type?'
+  options:
+  - id: a
+    text: '`:wq`'
+    explanation: That saves the changes.
+  - id: b
+    text: '`:q!`'
+    explanation: Correct. `!` overrides the warning and quits without saving.
+  - id: c
+    text: '`u`'
+    explanation: That undoes one change but does not quit.
+  - id: d
+    text: Ctrl+X
+    explanation: That is the exit key of `nano`.
+  correct_option: b
+  explanation: '`:q!` quits and discards unsaved changes; `:wq` saves and quits.'
+- id: ats149-010-03-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Delete a line and undo in vim.
+  source_readings:
+  - sections/section-010/module-30/course-020-edit-with-vim.md
+  prompt: In normal mode you pressed `dd` on the wrong line. How do you bring the line back before you save?
+  options:
+  - id: a
+    text: Press `u`.
+    explanation: Correct. `u` undoes the last change.
+  - id: b
+    text: Press `x`.
+    explanation: '`x` deletes a character.'
+  - id: c
+    text: Type `:wq`.
+    explanation: That saves the file without the line.
+  - id: d
+    text: Press `i`.
+    explanation: That only switches to insert mode.
+  correct_option: a
+  explanation: '`dd` deletes the line under the cursor and `u` undoes the last change.'
+- id: ats149-010-03-q07
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Edit a file that root owns.
+  source_readings:
+  - sections/section-010/module-30/course-010-edit-with-nano.md
+  prompt: '`nano /etc/hosts` opens the file, but saving fails with `Permission denied`. What should you have run?'
+  options:
+  - id: a
+    text: '`nano -w /etc/hosts`'
+    explanation: '`-w` changes line wrapping, not permissions.'
+  - id: b
+    text: '`sudo nano /etc/hosts`'
+    explanation: Correct. Files in `/etc` belong to `root`.
+  - id: c
+    text: '`cat /etc/hosts`'
+    explanation: '`cat` only prints the file.'
+  - id: d
+    text: '`vim /etc/hosts`'
+    explanation: '`vim` has the same permission problem.'
+  correct_option: b
+  explanation: Editing a file that `root` owns needs `sudo`.

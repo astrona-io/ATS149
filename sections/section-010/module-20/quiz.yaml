@@ -1,0 +1,192 @@
+# Knowledge check for section 010, module 20. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats149-010-02
+course_id: ATS149
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: Working With Files
+placement:
+  position: after
+  reading: sections/section-010/module-20/course-100-summary.md
+questions:
+- id: ats149-010-02-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Create nested folders with mkdir -p.
+  source_readings:
+  - sections/section-010/module-20/course-010-create-and-list-files.md
+  prompt: The folder `project` does not exist. Which command creates `project/data/raw` in one step?
+  options:
+  - id: a
+    text: '`mkdir project/data/raw`'
+    explanation: Without `-p`, `mkdir` fails because `project/data` does not exist.
+  - id: b
+    text: '`mkdir -p project/data/raw`'
+    explanation: Correct. `-p` creates every missing folder on the path.
+  - id: c
+    text: '`touch project/data/raw`'
+    explanation: '`touch` creates files, not folders, and it needs the folder to exist.'
+  - id: d
+    text: '`mkdir -r project/data/raw`'
+    explanation: '`mkdir` has no `-r` option for this.'
+  correct_option: b
+  explanation: '`mkdir -p` creates the parent folders that are missing.'
+- id: ats149-010-02-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read the type and size columns of ls -l.
+  source_readings:
+  - sections/section-010/module-20/course-010-create-and-list-files.md
+  prompt: '`ls -l` prints `-rw-r--r-- 1 student student 19 Dec  1 12:04 notes.txt`. What do the `-` at the start and the `19` mean?'
+  options:
+  - id: a
+    text: It is an ordinary file of 19 bytes.
+    explanation: Correct. `-` marks an ordinary file, and the number before the date is the size in bytes.
+  - id: b
+    text: It is a folder with 19 files.
+    explanation: A folder starts with `d`.
+  - id: c
+    text: It is a hidden file that is 19 days old.
+    explanation: The age is in the date column, and hidden files start with a dot.
+  - id: d
+    text: It is a link with 19 targets.
+    explanation: A link starts with `l` and has one target.
+  correct_option: a
+  explanation: The first character is the type and the number before the date is the size in bytes.
+- id: ats149-010-02-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Know that > replaces the text of a file.
+  source_readings:
+  - sections/section-010/module-20/course-010-create-and-list-files.md
+  prompt: '`notes.txt` holds ten lines. You run `echo "done" > notes.txt`. What does the file hold now?'
+  options:
+  - id: a
+    text: The ten lines and then `done`
+    explanation: That is what `>>` does.
+  - id: b
+    text: Only the line `done`
+    explanation: Correct. `>` replaces the whole text of the file.
+  - id: c
+    text: The ten lines, because the file existed
+    explanation: '`>` does not protect a file that exists.'
+  - id: d
+    text: Nothing; the command fails
+    explanation: The command works and replaces the text.
+  correct_option: b
+  explanation: '`>` writes the output into the file and replaces what was there; `>>` adds to the end.'
+- id: ats149-010-02-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Copy a folder with cp -r.
+  source_readings:
+  - sections/section-010/module-20/course-020-copy-move-and-remove.md
+  prompt: '`cp logs logs-backup` prints `cp: -r not specified; omitting directory ''logs''`. How do you copy the folder?'
+  options:
+  - id: a
+    text: '`mv logs logs-backup`'
+    explanation: That renames the folder; no copy is left.
+  - id: b
+    text: '`cp -r logs logs-backup`'
+    explanation: Correct. `-r` copies the folder and everything in it.
+  - id: c
+    text: '`cp logs/ logs-backup/`'
+    explanation: A trailing slash does not make `cp` copy folders.
+  - id: d
+    text: '`rmdir logs-backup`'
+    explanation: That removes a folder.
+  correct_option: b
+  explanation: '`cp` copies only files unless you add `-r` (recursive).'
+- id: ats149-010-02-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Rename a file with mv.
+  source_readings:
+  - sections/section-010/module-20/course-020-copy-move-and-remove.md
+  prompt: How do you rename `draft.txt` to `final.txt` in the same folder?
+  options:
+  - id: a
+    text: '`rename draft.txt final.txt`'
+    explanation: The course uses `mv` for renaming; there is no standard `rename` with this form.
+  - id: b
+    text: '`cp draft.txt final.txt`'
+    explanation: That leaves `draft.txt` in place.
+  - id: c
+    text: '`mv draft.txt final.txt`'
+    explanation: Correct. A move inside the same folder is a rename.
+  - id: d
+    text: '`touch final.txt`'
+    explanation: That creates a new empty file.
+  correct_option: c
+  explanation: '`mv` moves or renames; a new name in the same folder is a rename.'
+- id: ats149-010-02-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Choose rmdir or rm -r.
+  source_readings:
+  - sections/section-010/module-20/course-020-copy-move-and-remove.md
+  prompt: '`rmdir old` prints `Directory not empty`. What does this tell you?'
+  options:
+  - id: a
+    text: '`old` holds files, and `rmdir` removes only empty folders.'
+    explanation: Correct. `rm -r old` would remove it with its contents.
+  - id: b
+    text: '`old` does not exist.'
+    explanation: That gives `No such file or directory`.
+  - id: c
+    text: You need `sudo`.
+    explanation: A permission problem gives `Permission denied`.
+  - id: d
+    text: '`old` is a file, not a folder.'
+    explanation: That gives `Not a directory`.
+  correct_option: a
+  explanation: '`rmdir` refuses a folder that is not empty; `rm -r` removes it with everything inside.'
+- id: ats149-010-02-q07
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Check a wildcard before using it with rm.
+  source_readings:
+  - sections/section-010/module-20/course-030-wildcards.md
+  prompt: Before you run `rm *.log`, how do you see exactly which files it will remove?
+  options:
+  - id: a
+    text: Run `rm -r *.log`.
+    explanation: That removes the files too.
+  - id: b
+    text: Run `echo rm *.log`.
+    explanation: Correct. The shell expands the pattern and `echo` prints the command instead of running it.
+  - id: c
+    text: Run `cat *`.
+    explanation: That prints the text of every file.
+  - id: d
+    text: There is no way; `rm` decides which files match.
+    explanation: The shell, not `rm`, replaces the pattern.
+  correct_option: b
+  explanation: The shell expands wildcards before the command runs, so `echo` shows the real command.
+- id: ats149-010-02-q08
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Match one character with ?.
+  source_readings:
+  - sections/section-010/module-20/course-030-wildcards.md
+  prompt: A folder holds `log-1.txt`, `log-2.txt` and `log-10.txt`. Which files does `ls log-?.txt` list?
+  options:
+  - id: a
+    text: All three
+    explanation: '`?` matches exactly one character, so `log-10.txt` does not match.'
+  - id: b
+    text: '`log-1.txt` and `log-2.txt`'
+    explanation: Correct. `?` stands for exactly one character.
+  - id: c
+    text: Only `log-10.txt`
+    explanation: '`10` is two characters.'
+  - id: d
+    text: None
+    explanation: Two files match.
+  correct_option: b
+  explanation: '`*` matches any number of characters; `?` matches exactly one.'

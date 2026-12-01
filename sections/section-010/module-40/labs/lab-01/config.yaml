@@ -1,0 +1,57 @@
+apiVersion: astrona.io/v1
+metadata:
+  name: ats-149-lab-010-04-01
+  docs:
+    prerequisites: docs/prerequisites.md
+    examQuestion: question.md
+    caseStudy: docs/case-study.md
+    guide: solution.md
+runtime:
+  # One Ubuntu 24.04 VM. The image reference below is the only place to
+  # change when the course moves to another base image.
+  type: qemu
+  qemu:
+  - image:
+      type: oci
+      source: ghcr.io/astrona-io/ubuntu-qcow2-image:24.04-cks
+    cpus: 2
+    memoryMB: 2048
+    diskSizeGB: 25
+    display: false
+bootstrap:
+  init:
+  - name: seed-private-environment
+    type: file
+    source: vm/install.sh
+teardown:
+  keepCluster: false
+testing:
+  init:
+  - name: verify-start
+    description: Verify the starting state and reject the unfinished lab
+    type: file
+    source: vm/verify-start.sh
+  - name: reference-result
+    type: file
+    source: vm/apply-solution.sh
+  - name: wait-solved
+    description: Wait until the reference solution settles and every outcome passes
+    type: file
+    source: vm/wait-solved.sh
+validation:
+  scripts:
+  - name: found-path
+    description: "docking-path.txt holds the absolute path of docking-codes.txt under /srv/archive"
+    type: file
+    source: vm/validate-found-path.sh
+    points: 1
+  - name: program-path
+    description: "nano-path.txt holds the path of the program that the command nano runs"
+    type: file
+    source: vm/validate-program-path.sh
+    points: 1
+  - name: log-link
+    description: "current-log is a symbolic link to the newest log in /srv/archive/logs"
+    type: file
+    source: vm/validate-log-link.sh
+    points: 1

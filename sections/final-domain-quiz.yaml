@@ -1,0 +1,365 @@
+# Final domain quiz. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats149-final
+course_id: ATS149
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: domain
+  id: final
+  title: Final Domain Quiz
+questions:
+- id: ats149-final-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Resolve a relative path.
+  source_readings:
+  - sections/section-010/module-10/course-010-the-filesystem-tree.md
+  prompt: You are in `/home/student/station`. Which absolute path does `deck-2/bay-7/beacon.txt` name?
+  options:
+  - id: a
+    text: '`/deck-2/bay-7/beacon.txt`'
+    explanation: A relative path starts from the current folder, not from `/`.
+  - id: b
+    text: '`/home/student/station/deck-2/bay-7/beacon.txt`'
+    explanation: Correct. A relative path is read from the current folder.
+  - id: c
+    text: '`/home/student/deck-2/bay-7/beacon.txt`'
+    explanation: '`station` is part of the current folder.'
+  - id: d
+    text: '`~/deck-2/bay-7/beacon.txt`'
+    explanation: '`~` is the home folder, one level above `station`.'
+  correct_option: b
+  explanation: A relative path is read from the current working directory.
+- id: ats149-final-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Return to the previous folder.
+  source_readings:
+  - sections/section-010/module-10/course-010-the-filesystem-tree.md
+  prompt: You ran `cd /etc` from `/home/student/projects`. Which command takes you back to `/home/student/projects`?
+  options:
+  - id: a
+    text: '`cd ..`'
+    explanation: That goes to `/`, the parent of `/etc`.
+  - id: b
+    text: '`cd`'
+    explanation: That goes to `/home/student`.
+  - id: c
+    text: '`cd -`'
+    explanation: Correct. `cd -` returns to the previous folder.
+  - id: d
+    text: '`pwd -`'
+    explanation: '`pwd` only prints the current folder.'
+  correct_option: c
+  explanation: '`cd -` switches back to the folder you were in before the last `cd`.'
+- id: ats149-final-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Find log files.
+  source_readings:
+  - sections/section-010/module-10/course-020-the-standard-folders.md
+  prompt: A service misbehaves and you want to read its log file. Where do you look first on Ubuntu?
+  options:
+  - id: a
+    text: '`/etc`'
+    explanation: That folder holds settings.
+  - id: b
+    text: '`/var/log`'
+    explanation: Correct. Log files live in `/var/log`.
+  - id: c
+    text: '`/usr/bin`'
+    explanation: That folder holds programs.
+  - id: d
+    text: '`/home`'
+    explanation: That folder holds the users' home folders.
+  correct_option: b
+  explanation: Data that changes while the system runs lives under `/var`; logs are in `/var/log`.
+- id: ats149-final-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Name the home folder of root.
+  source_readings:
+  - sections/section-010/module-10/course-020-the-standard-folders.md
+  prompt: Which folder is the home folder of the administrator user `root`?
+  options:
+  - id: a
+    text: '`/`'
+    explanation: '`/` is the root folder of the tree, not a home folder.'
+  - id: b
+    text: '`/home/root`'
+    explanation: On Ubuntu, `root` does not live under `/home`.
+  - id: c
+    text: '`/root`'
+    explanation: Correct.
+  - id: d
+    text: '`/etc/root`'
+    explanation: '`/etc` holds settings.'
+  correct_option: c
+  explanation: '`/root` is the home folder of `root`; `/` is the top of the tree.'
+- id: ats149-final-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Add a line without replacing a file.
+  source_readings:
+  - sections/section-010/module-20/course-010-create-and-list-files.md
+  prompt: '`todo.txt` holds three lines. Which command adds `buy fuel` as a fourth line?'
+  options:
+  - id: a
+    text: '`echo "buy fuel" > todo.txt`'
+    explanation: '`>` replaces the three lines.'
+  - id: b
+    text: '`echo "buy fuel" >> todo.txt`'
+    explanation: Correct. `>>` adds to the end.
+  - id: c
+    text: '`touch "buy fuel" todo.txt`'
+    explanation: '`touch` creates empty files with those names.'
+  - id: d
+    text: '`cat "buy fuel" todo.txt`'
+    explanation: '`cat` prints files; it does not write.'
+  correct_option: b
+  explanation: '`>` replaces a file''s text and `>>` appends to it.'
+- id: ats149-final-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Back up a file before editing it.
+  source_readings:
+  - sections/section-010/module-20/course-020-copy-move-and-remove.md
+  prompt: You are about to edit `app.conf`. Which command keeps a copy you can return to?
+  options:
+  - id: a
+    text: '`mv app.conf app.conf.bak`'
+    explanation: That leaves no `app.conf` to edit.
+  - id: b
+    text: '`cp app.conf app.conf.bak`'
+    explanation: Correct. The original stays, and the copy is your way back.
+  - id: c
+    text: '`ln -s app.conf app.conf.bak`'
+    explanation: A link shows the same changed file, so it is no backup.
+  - id: d
+    text: '`touch app.conf.bak`'
+    explanation: That creates an empty file.
+  correct_option: b
+  explanation: A copy made with `cp` before an edit gives you a way back.
+- id: ats149-final-q07
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Know that rm has no undo.
+  source_readings:
+  - sections/section-010/module-20/course-020-copy-move-and-remove.md
+  prompt: You removed `notes.txt` with `rm` by mistake. How do you get it back?
+  options:
+  - id: a
+    text: Run `rm -u notes.txt`.
+    explanation: '`rm` has no undo option.'
+  - id: b
+    text: Look in the trash folder.
+    explanation: '`rm` does not use a trash bin.'
+  - id: c
+    text: From a copy or backup made earlier, if one exists.
+    explanation: Correct. `rm` deletes the file for good.
+  - id: d
+    text: Run `touch notes.txt`.
+    explanation: That creates a new, empty file.
+  correct_option: c
+  explanation: Files removed with `rm` are gone; only an earlier copy brings them back.
+- id: ats149-final-q08
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Know who expands a wildcard.
+  source_readings:
+  - sections/section-010/module-20/course-030-wildcards.md
+  prompt: Who replaces `*.tmp` with a list of file names in `rm *.tmp`?
+  options:
+  - id: a
+    text: '`rm`'
+    explanation: '`rm` receives the finished list of names.'
+  - id: b
+    text: The shell, before `rm` runs
+    explanation: Correct. That is why `echo rm *.tmp` shows the real command.
+  - id: c
+    text: The kernel
+    explanation: The kernel does not read command lines.
+  - id: d
+    text: '`find`'
+    explanation: '`find` is not involved.'
+  correct_option: b
+  explanation: The shell expands wildcards before it starts the command.
+- id: ats149-final-q09
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Leave nano without saving.
+  source_readings:
+  - sections/section-010/module-30/course-010-edit-with-nano.md
+  prompt: In `nano`, you press Ctrl+X and see `Save modified buffer?`. You want to throw the changes away. What do you press?
+  options:
+  - id: a
+    text: '`Y`'
+    explanation: That saves the changes.
+  - id: b
+    text: '`N`'
+    explanation: Correct. The changes are discarded and `nano` closes.
+  - id: c
+    text: Ctrl+O
+    explanation: That saves the file.
+  - id: d
+    text: Esc
+    explanation: The prompt waits for Y, N or Ctrl+C.
+  correct_option: b
+  explanation: '`N` discards unsaved changes; Ctrl+C returns to the file.'
+- id: ats149-final-q10
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Save and quit vim.
+  source_readings:
+  - sections/section-010/module-30/course-020-edit-with-vim.md
+  prompt: You inserted a line in `vim` and the bottom line shows `-- INSERT --`. Which keys save the file and quit?
+  options:
+  - id: a
+    text: '`:wq` then Enter'
+    explanation: In insert mode this types `:wq` into the file.
+  - id: b
+    text: Esc, then `:wq` and Enter
+    explanation: Correct. Leave insert mode first, then give the command.
+  - id: c
+    text: Ctrl+O, then Ctrl+X
+    explanation: Those are `nano` keys.
+  - id: d
+    text: Esc, then `:q!` and Enter
+    explanation: That quits without saving.
+  correct_option: b
+  explanation: Esc returns to normal mode; `:wq` writes and quits.
+- id: ats149-final-q11
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Search inside a file in vim.
+  source_readings:
+  - sections/section-010/module-30/course-020-edit-with-vim.md
+  prompt: In normal mode in `vim`, how do you jump to the next line that contains `port`?
+  options:
+  - id: a
+    text: Type `/port` and press Enter
+    explanation: Correct. `/` starts a search.
+  - id: b
+    text: Type `:port`
+    explanation: That runs a command called `port`, which does not exist.
+  - id: c
+    text: Press `i` and type `port`
+    explanation: That inserts the text.
+  - id: d
+    text: Press `dd`
+    explanation: That deletes a line.
+  correct_option: a
+  explanation: '`/text` searches forward from the cursor.'
+- id: ats149-final-q12
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Find folders by name.
+  source_readings:
+  - sections/section-010/module-40/course-010-search-with-find.md
+  prompt: Which command lists only folders called `config` below `/opt`?
+  options:
+  - id: a
+    text: '`find /opt -name config -type d`'
+    explanation: Correct. Both tests must pass.
+  - id: b
+    text: '`find /opt -name config -type f`'
+    explanation: '`-type f` keeps ordinary files.'
+  - id: c
+    text: '`locate -type d config`'
+    explanation: '`locate` has no `-type` test.'
+  - id: d
+    text: '`ls -R /opt config`'
+    explanation: '`ls` lists contents; it does not filter by name and type.'
+  correct_option: a
+  explanation: '`-type d` limits `find` to directories.'
+- id: ats149-final-q13
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Search case-insensitively with find.
+  source_readings:
+  - sections/section-010/module-40/course-010-search-with-find.md
+  prompt: A file is called `README.md`, `Readme.md` or `readme.md`; you do not know which. Which test finds it?
+  options:
+  - id: a
+    text: '`-name readme.md`'
+    explanation: '`-name` is case sensitive.'
+  - id: b
+    text: '`-iname readme.md`'
+    explanation: Correct. `-iname` ignores case.
+  - id: c
+    text: '`-type readme.md`'
+    explanation: '`-type` takes a kind such as `f`.'
+  - id: d
+    text: '`-size readme.md`'
+    explanation: '`-size` takes a size.'
+  correct_option: b
+  explanation: '`-iname` matches names without regard to case.'
+- id: ats149-final-q14
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Choose find or locate.
+  source_readings:
+  - sections/section-010/module-40/course-020-find-programs-and-indexed-files.md
+  prompt: You must list files below `/srv` that changed in the last day. Which tool fits?
+  options:
+  - id: a
+    text: '`locate`'
+    explanation: '`locate` cannot test age, and its database may be a day old.'
+  - id: b
+    text: '`find /srv -mtime -1`'
+    explanation: Correct. `find` reads the disk now and can test age.
+  - id: c
+    text: '`which -a`'
+    explanation: '`which` looks up commands.'
+  - id: d
+    text: '`type -a`'
+    explanation: '`type` describes commands.'
+  correct_option: b
+  explanation: Use `find` for new files and tests on type, size or age; `locate` for quick name lookups.
+- id: ats149-final-q15
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Read where a link points.
+  source_readings:
+  - sections/section-010/module-40/course-030-symbolic-links.md
+  prompt: Which command prints the full absolute path that the link `current` leads to?
+  options:
+  - id: a
+    text: '`cat current`'
+    explanation: That prints the text of the target.
+  - id: b
+    text: '`readlink -f current`'
+    explanation: Correct. `-f` follows the link to an absolute path.
+  - id: c
+    text: '`which current`'
+    explanation: '`which` searches `PATH` for programs.'
+  - id: d
+    text: '`ln -s current`'
+    explanation: That tries to create a link.
+  correct_option: b
+  explanation: '`readlink` prints the stored target, and `readlink -f` resolves it fully.'
+- id: ats149-final-q16
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Remove a link safely.
+  source_readings:
+  - sections/section-010/module-40/course-030-symbolic-links.md
+  prompt: '`data` is a symbolic link to a folder with important files. Which command removes only the link?'
+  options:
+  - id: a
+    text: '`rm -r data/`'
+    explanation: With the slash, `rm` follows the link and deletes files in the target folder.
+  - id: b
+    text: '`rm data`'
+    explanation: Correct. `rm` on the link name removes the link only.
+  - id: c
+    text: '`rmdir data`'
+    explanation: '`rmdir` refuses, because a link is not a folder.'
+  - id: d
+    text: '`ln -sf data`'
+    explanation: That does not remove anything.
+  correct_option: b
+  explanation: Remove a link with `rm` and its name, without a trailing slash.
