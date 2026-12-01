@@ -104,7 +104,7 @@ mv station.conf.bak station.conf
 `mv` replaces the edited `station.conf` with the backup, so the backup name is gone too.
 
 > [!TIP]
-> **Why this matters for cloud native:** Many container images and Kubernetes nodes have a small editor. When you change `/etc/containerd/config.toml` on a node or a manifest on a jump host, you do it in a terminal editor, often with `sudo nano`. `kubectl edit` opens a resource in the editor named in the variable `KUBE_EDITOR` or `EDITOR`, so `EDITOR=nano kubectl edit ...` gives you `nano`.
+> **Why this matters for Cloud Native:** Many container images and Kubernetes nodes have a small editor. When you change `/etc/containerd/config.toml` on a node or a manifest on a jump host, you do it in a terminal editor, often with `sudo nano`. `kubectl edit` opens a resource in the editor named in the variable `KUBE_EDITOR` or `EDITOR`, so `EDITOR=nano kubectl edit ...` gives you `nano`.
 
 You can now open a file in `nano`, change it, save it with Ctrl+O, leave with Ctrl+X and undo with Alt+U.
 

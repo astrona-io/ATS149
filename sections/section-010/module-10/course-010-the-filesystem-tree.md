@@ -124,7 +124,7 @@ cd -
 `cd` changes nothing on the disk. It only changes the current working directory of your shell.
 
 > [!TIP]
-> **Why this matters for cloud native:** Container images use the same tree. A `Dockerfile` names absolute paths such as `/app` or `/etc/nginx/nginx.conf`, and a Kubernetes volume is mounted at an absolute path inside the container. When `kubectl exec` opens a shell in a container, `pwd` and `cd` work just as they do here.
+> **Why this matters for Cloud Native:** Container images use the same tree. A `Dockerfile` names absolute paths such as `/app` or `/etc/nginx/nginx.conf`, and a Kubernetes volume is mounted at an absolute path inside the container. When `kubectl exec` opens a shell in a container, `pwd` and `cd` work just as they do here.
 
 You now know that Linux has one tree that starts at `/`, that a path leads through the folders to a file, and how `pwd`, `cd`, `.`, `..` and `~` move you through the tree.
 
