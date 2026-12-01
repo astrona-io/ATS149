@@ -1,0 +1,192 @@
+# Knowledge check for section 010, module 40. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats149-010-04
+course_id: ATS149
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: Find Files And Links
+placement:
+  position: after
+  reading: sections/section-010/module-40/course-100-summary.md
+questions:
+- id: ats149-010-04-q01
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Search by name pattern with find.
+  source_readings:
+  - sections/section-010/module-40/course-010-search-with-find.md
+  prompt: Which command lists every file ending in `.conf` below `/etc`?
+  options:
+  - id: a
+    text: '`find -name "*.conf" /etc`'
+    explanation: The starting folder must come before the tests.
+  - id: b
+    text: '`find /etc -name "*.conf"`'
+    explanation: Correct. Folder first, then the quoted pattern.
+  - id: c
+    text: '`find /etc -type conf`'
+    explanation: '`-type` takes a kind such as `f` or `d`, not an extension.'
+  - id: d
+    text: '`which /etc/*.conf`'
+    explanation: '`which` looks up commands in `PATH`.'
+  correct_option: b
+  explanation: '`find` takes the starting folder first, then tests such as `-name` with a quoted pattern.'
+- id: ats149-010-04-q02
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Combine size and type tests.
+  source_readings:
+  - sections/section-010/module-40/course-010-search-with-find.md
+  prompt: Which command lists ordinary files bigger than 100 MiB below `/var`?
+  options:
+  - id: a
+    text: '`find /var -type f -size +100M`'
+    explanation: Correct. Both tests must pass.
+  - id: b
+    text: '`find /var -type d -size +100M`'
+    explanation: '`-type d` keeps folders.'
+  - id: c
+    text: '`find /var -size -100M`'
+    explanation: '`-100M` keeps files smaller than 100 MiB.'
+  - id: d
+    text: '`find /var -mtime +100`'
+    explanation: '`-mtime` tests age in days, not size.'
+  correct_option: a
+  explanation: '`-size +100M` keeps bigger files and `-type f` keeps ordinary files.'
+- id: ats149-010-04-q03
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Search by age with find.
+  source_readings:
+  - sections/section-010/module-40/course-010-search-with-find.md
+  prompt: What does `find /var/log -mtime +7` list?
+  options:
+  - id: a
+    text: Files changed in the last seven days
+    explanation: That is `-mtime -7`.
+  - id: b
+    text: Files changed more than seven days ago
+    explanation: Correct. `+` means more than.
+  - id: c
+    text: Files bigger than 7 KiB
+    explanation: Size is tested with `-size`.
+  - id: d
+    text: The seven newest files
+    explanation: '`find` does not sort or count.'
+  correct_option: b
+  explanation: '`-mtime +N` keeps files changed more than N days ago; `-mtime -N` keeps newer ones.'
+- id: ats149-010-04-q04
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Hide permission errors of a find from /.
+  source_readings:
+  - sections/section-010/module-40/course-010-search-with-find.md
+  prompt: '`find / -name app.yaml` fills the screen with `Permission denied`. How do you hide those lines and keep the results?'
+  options:
+  - id: a
+    text: Add `> /dev/null`
+    explanation: That throws away the results and keeps the errors.
+  - id: b
+    text: Add `2>/dev/null`
+    explanation: Correct. `2>` sends only the error messages away.
+  - id: c
+    text: Add `-type f`
+    explanation: That limits the results to files; errors remain.
+  - id: d
+    text: Use `-iname` in place of `-name`
+    explanation: That only ignores case.
+  correct_option: b
+  explanation: '`2>/dev/null` sends the error output to `/dev/null`, which discards it.'
+- id: ats149-010-04-q05
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Tell which from type.
+  source_readings:
+  - sections/section-010/module-40/course-020-find-programs-and-indexed-files.md
+  prompt: '`which cd` prints nothing. Why?'
+  options:
+  - id: a
+    text: '`cd` is a shell builtin with no program file; `type cd` shows this.'
+    explanation: Correct. `which` searches only `PATH` for program files.
+  - id: b
+    text: '`cd` is not installed.'
+    explanation: '`cd` is part of bash.'
+  - id: c
+    text: '`which` needs `sudo`.'
+    explanation: '`which` works for every user.'
+  - id: d
+    text: '`cd` is an alias for `ls`.'
+    explanation: '`cd` is a builtin, not an alias.'
+  correct_option: a
+  explanation: '`which` finds programs in `PATH`; `type` also reports builtins and aliases.'
+- id: ats149-010-04-q06
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Refresh the locate database.
+  source_readings:
+  - sections/section-010/module-40/course-020-find-programs-and-indexed-files.md
+  prompt: You created `report.txt` a minute ago, but `locate report.txt` prints nothing. What do you do?
+  options:
+  - id: a
+    text: Run `sudo updatedb`, then `locate report.txt` again.
+    explanation: Correct. `locate` searches a database that knows only files from the last rebuild.
+  - id: b
+    text: Run `locate -i report.txt`.
+    explanation: Case is not the problem; the file is not in the database.
+  - id: c
+    text: Run `which report.txt`.
+    explanation: '`which` looks up commands.'
+  - id: d
+    text: Wait; `locate` checks the disk every minute.
+    explanation: The database is rebuilt once a day by a timer.
+  correct_option: a
+  explanation: '`updatedb` rebuilds the database that `locate` reads; it needs `sudo`.'
+- id: ats149-010-04-q07
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Create a symbolic link with the right argument order.
+  source_readings:
+  - sections/section-010/module-40/course-030-symbolic-links.md
+  prompt: Which command creates the link `current.log` in the current folder that points to `/var/log/app/2026-12-01.log`?
+  options:
+  - id: a
+    text: '`ln -s current.log /var/log/app/2026-12-01.log`'
+    explanation: The arguments are the wrong way round.
+  - id: b
+    text: '`ln -s /var/log/app/2026-12-01.log current.log`'
+    explanation: Correct. Target first, link name second.
+  - id: c
+    text: '`cp /var/log/app/2026-12-01.log current.log`'
+    explanation: That creates a copy, not a link.
+  - id: d
+    text: '`readlink /var/log/app/2026-12-01.log current.log`'
+    explanation: '`readlink` reads links; it does not create them.'
+  correct_option: b
+  explanation: '`ln -s TARGET NAME`, like `cp SOURCE DESTINATION`.'
+- id: ats149-010-04-q08
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Recognise and find broken links.
+  source_readings:
+  - sections/section-010/module-40/course-030-symbolic-links.md
+  prompt: '`ls -l plan` shows `plan -> hangar/bay-1/flight-plan.txt`, but `cat plan` prints `No such file or directory`. What is the cause?'
+  options:
+  - id: a
+    text: The link is broken because its target was moved, renamed or removed.
+    explanation: Correct. `find -xtype l` lists such links.
+  - id: b
+    text: Links cannot be read with `cat`.
+    explanation: '`cat` follows a working link to its target.'
+  - id: c
+    text: The link needs `sudo`.
+    explanation: Permissions give `Permission denied`.
+  - id: d
+    text: The link holds a copy of the old text.
+    explanation: A link holds only a path.
+  correct_option: a
+  explanation: A symbolic link stores a path; when nothing is at that path, the link is broken.

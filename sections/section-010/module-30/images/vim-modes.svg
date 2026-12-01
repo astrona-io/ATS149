@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" width="760" height="280" role="img" aria-labelledby="title desc">
+  <title id="title">The modes of vim</title>
+  <desc id="desc">vim starts in normal mode, in the middle. The key i goes to insert mode, where you type text, and Esc goes back to normal mode. The key colon goes to command-line mode, where you type commands such as :wq or :q!, and Enter or Esc goes back to normal mode.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .ask { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    .line { stroke: #5b6472; stroke-width: 1.5; fill: none; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 14px; }
+    .head { font-size: 16px; font-weight: 600; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#5b6472"/>
+    </marker>
+  </defs>
+  <rect class="ok" x="30" y="90" width="180" height="90" rx="10"/>
+  <text class="head" x="120" y="122" text-anchor="middle">Insert mode</text>
+  <text x="120" y="146" text-anchor="middle">type text</text>
+  <text class="code" x="120" y="166" text-anchor="middle">-- INSERT --</text>
+  <rect class="ask" x="290" y="90" width="180" height="90" rx="10"/>
+  <text class="head" x="380" y="122" text-anchor="middle">Normal mode</text>
+  <text x="380" y="146" text-anchor="middle">keys are commands</text>
+  <text class="code" x="380" y="166" text-anchor="middle">dd  u  x  G</text>
+  <rect class="box" x="550" y="90" width="180" height="90" rx="10"/>
+  <text class="head" x="640" y="122" text-anchor="middle">Command line</text>
+  <text x="640" y="146" text-anchor="middle">commands at the bottom</text>
+  <text class="code" x="640" y="166" text-anchor="middle">:wq  :q!</text>
+  <path class="line" d="M290 115 H214" marker-end="url(#arrow)"/>
+  <text class="code" x="252" y="106" text-anchor="middle">i</text>
+  <path class="line" d="M210 155 H286" marker-end="url(#arrow)"/>
+  <text class="code" x="248" y="173" text-anchor="middle">Esc</text>
+  <path class="line" d="M470 115 H546" marker-end="url(#arrow)"/>
+  <text class="code" x="508" y="106" text-anchor="middle">:</text>
+  <path class="line" d="M550 155 H474" marker-end="url(#arrow)"/>
+  <text class="code" x="512" y="173" text-anchor="middle">Enter</text>
+  <text class="code" x="512" y="193" text-anchor="middle">or Esc</text>
+  <path class="line" d="M380 40 V86" marker-end="url(#arrow)"/>
+  <text class="code" x="380" y="30" text-anchor="middle">vim station.conf</text>
+  <text class="label" x="30" y="240">Lost? Press Esc. It always brings you back to normal mode.</text>
+</svg>
