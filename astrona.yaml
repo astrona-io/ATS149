@@ -62,7 +62,7 @@ modules:
     difficulty: beginner
     estimated_duration: 10m
     topic: filesystem-layout
-    task_kind: investigate
+    task_kind: build
     learning_goals:
     - Name the folders for configuration files and logs, and write a relative path between two places
       in a folder tree.
@@ -199,7 +199,7 @@ modules:
     difficulty: intermediate
     estimated_duration: 10m
     topic: find-files
-    task_kind: investigate
+    task_kind: build
     learning_goals:
     - Find a file with find, a program with which, and give the newest log a fixed name with a symbolic
       link.
