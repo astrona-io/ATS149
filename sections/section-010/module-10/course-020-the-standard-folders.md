@@ -85,9 +85,8 @@ This is normal. `student` is not allowed to read the files of `root`. Every user
 
 A few questions come up all the time. Settings of a service, such as the SSH server, are in a file or folder under `/etc`, here `/etc/ssh`. Log files are in `/var/log`; its list differs from machine to machine, because each service writes its own files. Your own work belongs in your home folder, and scratch files that may disappear belong in `/tmp`.
 
-## Why this matters for cloud native
-
-A container image has the same folders. Configuration files are mounted into `/etc/<app>`, applications are often installed in `/app` or `/opt`, and a container that writes to `/tmp` loses those files when it restarts. Kubernetes mounts a Secret or a ConfigMap into a folder of this tree, so knowing the layout tells you where to look.
+> [!TIP]
+> **Why this matters for cloud native:** A container image has the same folders. Configuration files are mounted into `/etc/<app>`, applications are often installed in `/app` or `/opt`, and a container that writes to `/tmp` loses those files when it restarts. Kubernetes mounts a Secret or a ConfigMap into a folder of this tree, so knowing the layout tells you where to look.
 
 You now know the jobs of the standard folders, and where to find settings, logs, programs and your own files on any Linux machine.
 

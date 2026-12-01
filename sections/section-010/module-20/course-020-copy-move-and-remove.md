@@ -169,9 +169,8 @@ cd ~
 rm -r crew
 ```
 
-## Why this matters for cloud native
-
-`COPY` in a `Dockerfile` and `kubectl cp` both work like `cp`. Before you edit a configuration file on a node, `cp kubelet.conf kubelet.conf.bak` gives you a way back. A careless `rm -r` in a script or a container can delete data that has no other copy, so check the path before you press Enter.
+> [!TIP]
+> **Why this matters for cloud native:** `COPY` in a `Dockerfile` and `kubectl cp` both work like `cp`. Before you edit a configuration file on a node, `cp kubelet.conf kubelet.conf.bak` gives you a way back. A careless `rm -r` in a script or a container can delete data that has no other copy, so check the path before you press Enter.
 
 You can now copy files and folders with `cp` and `cp -r`, move and rename with `mv`, and remove with `rm`, `rmdir` and `rm -r`.
 

@@ -143,9 +143,8 @@ Name the link without a trailing slash. `rm -r parts/` follows the link into the
 
 `ln` without `-s` creates a hard link, a second name for the same data on disk. This course uses symbolic links only.
 
-## Why this matters for cloud native
-
-Kubernetes uses symbolic links everywhere. The container log files in `/var/log/containers` are links into `/var/log/pods`. A mounted ConfigMap or Secret is a folder of links that point into a hidden `..data` folder, so the kubelet can swap all files at once by changing one link. `/etc/alternatives` and the `/bin -> usr/bin` link of Ubuntu work the same way.
+> [!TIP]
+> **Why this matters for cloud native:** Kubernetes uses symbolic links everywhere. The container log files in `/var/log/containers` are links into `/var/log/pods`. A mounted ConfigMap or Secret is a folder of links that point into a hidden `..data` folder, so the kubelet can swap all files at once by changing one link. `/etc/alternatives` and the `/bin -> usr/bin` link of Ubuntu work the same way.
 
 You can now create a symbolic link with `ln -s`, read it with `ls -l` and `readlink`, find and repair broken links, change a link with `ln -sf` and remove it with `rm`.
 

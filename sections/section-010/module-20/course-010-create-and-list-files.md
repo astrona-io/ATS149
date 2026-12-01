@@ -116,9 +116,8 @@ drwxr-xr-x 3 student student 18 Dec  1 12:04 logs
 
 To remove the practice folder now, run `rm -r crew`. `rm -r` deletes a folder with everything inside it, and there is no undo.
 
-## Why this matters for cloud native
-
-A `Dockerfile` runs `mkdir -p /app/data` to prepare folders in an image, and many container entrypoint scripts create files with `echo ... >` before they start the application. When you debug a container, `ls -l` is the first command that tells you whether a file exists, how big it is and who owns it.
+> [!TIP]
+> **Why this matters for cloud native:** A `Dockerfile` runs `mkdir -p /app/data` to prepare folders in an image, and many container entrypoint scripts create files with `echo ... >` before they start the application. When you debug a container, `ls -l` is the first command that tells you whether a file exists, how big it is and who owns it.
 
 You can now create folders with `mkdir` and `mkdir -p`, create files with `touch` and `echo >`, print them with `cat`, and read each column of `ls -l`.
 

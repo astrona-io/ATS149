@@ -96,9 +96,8 @@ rmdir archive
 touch crate.tmp pallet.tmp
 ```
 
-## Why this matters for cloud native
-
-Wildcards appear all over cloud native work: `kubectl apply -f manifests/` works on a folder, but in the shell `cat *.yaml` or `cp *.yaml backup/` handles many manifests at once. A `.dockerignore` file uses the same `*` patterns to keep files out of an image.
+> [!TIP]
+> **Why this matters for cloud native:** Wildcards appear all over cloud native work: `kubectl apply -f manifests/` works on a folder, but in the shell `cat *.yaml` or `cp *.yaml backup/` handles many manifests at once. A `.dockerignore` file uses the same `*` patterns to keep files out of an image.
 
 You can now select groups of files with `*` and `?`, check a pattern with `echo` before you use it, and move or remove many files with one command.
 

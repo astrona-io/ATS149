@@ -109,9 +109,8 @@ rm hangar/bay-1/new.txt
 
 Use `locate` when you know part of the name and want an answer from the whole system. Use `find` when the file may be new, or when you need tests on type, size or age.
 
-## Why this matters for cloud native
-
-`which kubectl` and `type -a kubectl` settle which of two installed `kubectl` versions runs, a common cause of version mismatch errors. Container images rarely have `locate` or its database, so inside a container you use `find`; on a node or a workstation, `locate` finds a kubeconfig or a certificate quickly.
+> [!TIP]
+> **Why this matters for cloud native:** `which kubectl` and `type -a kubectl` settle which of two installed `kubectl` versions runs, a common cause of version mismatch errors. Container images rarely have `locate` or its database, so inside a container you use `find`; on a node or a workstation, `locate` finds a kubeconfig or a certificate quickly.
 
 You can now show which program a command runs with `which` and `type`, and search the whole system with `locate` after `updatedb`.
 

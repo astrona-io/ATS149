@@ -134,9 +134,8 @@ mode=standby
 
 You can do the same in `vim`: move to the line, `dd`, then `:wq`.
 
-## Why this matters for cloud native
-
-`kubectl edit` opens a live Kubernetes resource in `vi` unless `KUBE_EDITOR` or `EDITOR` says otherwise. Many minimal container images ship `vi` and nothing else. Knowing `i`, Esc, `:wq` and `:q!` means you can always make a change and always get out.
+> [!TIP]
+> **Why this matters for cloud native:** `kubectl edit` opens a live Kubernetes resource in `vi` unless `KUBE_EDITOR` or `EDITOR` says otherwise. Many minimal container images ship `vi` and nothing else. Knowing `i`, Esc, `:wq` and `:q!` means you can always make a change and always get out.
 
 You can now switch between the modes of `vim`, insert text, delete a line with `dd`, undo with `u`, save with `:wq` and quit without saving with `:q!`.
 

@@ -115,9 +115,8 @@ A search from `/` reads the whole disk and can take a while. Start in the folder
 
 `find` only reads; there is nothing to undo.
 
-## Why this matters for cloud native
-
-On a Kubernetes node, `find /var/log/pods -name "*.log" -mtime -1` lists the container logs of the last day, and `find /etc/kubernetes -type f` shows every file the control plane reads. In a container image you did not build, `find / -name "*.conf" 2>/dev/null` tells you where the application keeps its settings.
+> [!TIP]
+> **Why this matters for cloud native:** On a Kubernetes node, `find /var/log/pods -name "*.log" -mtime -1` lists the container logs of the last day, and `find /etc/kubernetes -type f` shows every file the control plane reads. In a container image you did not build, `find / -name "*.conf" 2>/dev/null` tells you where the application keeps its settings.
 
 You can now search a folder tree with `find` by name, type, size and age, and hide the permission errors of a search from `/`.
 
